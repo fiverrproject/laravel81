@@ -7,15 +7,23 @@
    <title>Geeta Jayanti 13</title>
 
    <style>
-      body {
-         margin: 0px;
+      html, body {
+         margin: 0;
+         padding: 0;
+         width: 1080px;
+         height: 1920px;
+         overflow: hidden;
+         background: #000000;
       }
 
       .container {
-         height: 100vh;
+         width: 1080px;
+         height: 1920px;
          max-width: 1080px;
-         margin: auto;
+         margin: 0;
+         padding: 0;
          position: relative;
+         overflow: hidden;
       }
 
       .bg {
@@ -23,7 +31,7 @@
          background-position: center center;
          background-repeat: no-repeat;
          background-size: 100% 100%;
-         height: 100%;
+         height: 1920px;
          position: relative;
       }
 
@@ -126,29 +134,8 @@
             </div>
             {{/if}}
 
-            {{#if address}}
-            <div class="svg-icon">
-               <div
-                  style="text-align: center;margin: 1.5rem auto 0.5rem auto;border-bottom: 3px solid;width: 21%; justify-content: center;">
-                  <svg width="40" height="40" fill="currentColor" viewBox="0 0 511.953 511.953" xml:space="preserve">
-                     <g transform="translate(-1)">
-                        <g>
-                           <g>
-                              <path d="M256.995,149.287c-11.776,0-21.333,9.579-21.333,21.333c0,11.755,9.557,21.333,21.333,21.333s21.333-9.579,21.333-21.333
-                          C278.328,158.865,268.771,149.287,256.995,149.287z" />
-                              <path d="M365.518,38.887C325.987,6.311,274.04-6.639,223.011,3.239C154.147,16.615,100.152,72.273,88.718,141.735
-                          c-6.784,41.003,0.725,81.216,21.696,116.267l8.704,14.528c27.861,46.443,56.64,94.485,79.701,143.893l38.848,83.221
-                          c3.499,7.509,11.029,12.309,19.328,12.309s15.829-4.8,19.328-12.309l34.965-74.923c23.317-49.984,52.096-98.688,79.957-145.792
-                          l12.971-22.016c15.339-26.091,23.445-55.936,23.445-86.293C427.662,119.484,405.006,71.463,365.518,38.887z M256.995,234.62
-                          c-35.285,0-64-28.715-64-64s28.715-64,64-64s64,28.715,64,64S292.28,234.62,256.995,234.62z" />
-                           </g>
-                        </g>
-                     </g>
-                  </svg>
-               </div>
-            </div>
-
-            <div style="text-align-last: center; margin: auto;">
+                        {{#if address}}
+            <div style="text-align: center; margin: 1.5rem auto 0 auto;">
                {{address}}
             </div>
             {{/if}}
