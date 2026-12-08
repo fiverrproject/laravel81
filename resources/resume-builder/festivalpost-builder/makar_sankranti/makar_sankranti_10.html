@@ -30,17 +30,24 @@
       }
 
       .logo {
-         width: 100%;
-         text-align: center;
+         position: absolute;
+         top: 12px;
+         right: 16px;
+         width: 320px;
+         text-align: right;
+         z-index: 2;
       }
 
       .logo img {
-         margin: auto;
-         width: 260px;
-         height: 260px;
-         padding: 10px;
+         margin: 0 0 0 auto;
+         width: 300px;
+         height: 140px;
          object-fit: contain;
+         object-position: right top;
+         display: block;
       }
+
+      
 
       .footer {
          width: 100%;
@@ -71,82 +78,56 @@
    <div class="container">
       <div class="bg">
          {{#if companyLogo}}
-         <div class="logo">
-            <img src="{{companyLogo}}" alt="Brand logo">
-         </div>
-         {{else}}
-         <h2 style="text-align: center;color: black;margin: 0px;font-size: 3rem;padding: 30px 0 0 30px;">
-            {{name}}
-         </h2>
-         {{/if}}
-         <div class="footer">
-            <div style="display: flex; gap: 10px; font-size: 40px; justify-content: center;">
-               <div class="left-side">
-                  {{#if phone}}
-                  <div class="mb-1">
-                     <span
-                        style="color: white; width: 50px; height: 50px; border-radius: 50%; background: #28793C; display: flex; justify-content: center; align-items: center; margin-right: 10px;">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="35" height="35" fill="currentColor"
+      <div class="logo">
+         <img src="{{companyLogo}}" alt="Brand logo">
+      </div>
+      {{else}}
+      <h2 style="position:absolute;top:18px;right:16px;margin:0;padding:0;text-align:right;font-size:40px;z-index:2;">
+         {{name}}
+      </h2>
+      {{/if}}
+               <div class="footer">
+            <table style="width:100%;border-collapse:collapse;background-color:rgba(245, 245, 245, 0.603);">
+               <tr>
+                  <td style="width:50%;text-align:left;padding:12px 24px;vertical-align:middle;">
+                     {{#if phone}}
+                     <table style="border-collapse:collapse;"><tr>
+                        <td style="padding-right:10px;vertical-align:middle;"><div class="svg-icon"><svg xmlns="http://www.w3.org/2000/svg" width="35" height="35" fill="currentColor"
                            class="bi bi-whatsapp" viewBox="0 0 16 16">
                            <path
                               d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.729.729 0 0 0-.529.247c-.182.198-.691.677-.691 1.654 0 .977.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232z" />
-                        </svg>
-                     </span>
-                  </div>
-                  {{/if}}
-                  {{#if email}}
-                  <div class="mb-1"><span
-                        style="color: white; width: 50px; height: 50px; border-radius: 50%; background: #C55263; display: flex; justify-content: center; align-items: center; margin-right: 10px;">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="35" height="35" fill="currentColor"
+                        </svg></div></td>
+                        <td style="vertical-align:middle;">{{phone}}</td>
+                     </tr></table>
+                     {{/if}}
+                  </td>
+                  <td style="width:50%;text-align:right;padding:12px 24px;vertical-align:middle;">
+                     {{#if email}}
+                     <table style="border-collapse:collapse;margin-left:auto;"><tr>
+                        <td style="padding-right:10px;vertical-align:middle;"><div class="svg-icon"><svg xmlns="http://www.w3.org/2000/svg" width="35" height="35" fill="currentColor"
                            class="bi bi-envelope-at-fill" viewBox="0 0 16 16">
                            <path
                               d="M2 2A2 2 0 0 0 .05 3.555L8 8.414l7.95-4.859A2 2 0 0 0 14 2H2Zm-2 9.8V4.698l5.803 3.546L0 11.801Zm6.761-2.97-6.57 4.026A2 2 0 0 0 2 14h6.256A4.493 4.493 0 0 1 8 12.5a4.49 4.49 0 0 1 1.606-3.446l-.367-.225L8 9.586l-1.239-.757ZM16 9.671V4.697l-5.803 3.546.338.208A4.482 4.482 0 0 1 12.5 8c1.414 0 2.675.652 3.5 1.671Z" />
                            <path
                               d="M15.834 12.244c0 1.168-.577 2.025-1.587 2.025-.503 0-1.002-.228-1.12-.648h-.043c-.118.416-.543.643-1.015.643-.77 0-1.259-.542-1.259-1.434v-.529c0-.844.481-1.4 1.26-1.4.585 0 .87.333.953.63h.03v-.568h.905v2.19c0 .272.18.42.411.42.315 0 .639-.415.639-1.39v-.118c0-1.277-.95-2.326-2.484-2.326h-.04c-1.582 0-2.64 1.067-2.64 2.724v.157c0 1.867 1.237 2.654 2.57 2.654h.045c.507 0 .935-.07 1.18-.18v.731c-.219.1-.643.175-1.237.175h-.044C10.438 16 9 14.82 9 12.646v-.214C9 10.36 10.421 9 12.485 9h.035c2.12 0 3.314 1.43 3.314 3.034v.21Zm-4.04.21v.227c0 .586.227.8.581.8.31 0 .564-.17.564-.743v-.367c0-.516-.275-.708-.572-.708-.346 0-.573.245-.573.791Z" />
-                        </svg>
-                     </span></div>
-                  {{/if}}
-                  {{#if website}}
-                  <div class="mb-1"><span
-                        style="color: white; width: 50px; height: 50px; border-radius: 50%; background: #596D8C; display: flex; justify-content: center; align-items: center; margin-right: 10px;">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="35" height="35" fill="currentColor"
+                        </svg></div></td>
+                        <td style="vertical-align:middle;">{{email}}</td>
+                     </tr></table>
+                     {{/if}}
+                  </td>
+               </tr>
+            </table>
+            {{#if website}}
+            <div style="text-align:center;padding:8px 24px 0 24px;"><svg xmlns="http://www.w3.org/2000/svg" width="35" height="35" fill="currentColor"
                            class="bi bi-globe" viewBox="0 0 16 16">
                            <path
                               d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8zm7.5-6.923c-.67.204-1.335.82-1.887 1.855A7.97 7.97 0 0 0 5.145 4H7.5V1.077zM4.09 4a9.267 9.267 0 0 1 .64-1.539 6.7 6.7 0 0 1 .597-.933A7.025 7.025 0 0 0 2.255 4H4.09zm-.582 3.5c.03-.877.138-1.718.312-2.5H1.674a6.958 6.958 0 0 0-.656 2.5h2.49zM4.847 5a12.5 12.5 0 0 0-.338 2.5H7.5V5H4.847zM8.5 5v2.5h2.99a12.495 12.495 0 0 0-.337-2.5H8.5zM4.51 8.5a12.5 12.5 0 0 0 .337 2.5H7.5V8.5H4.51zm3.99 0V11h2.653c.187-.765.306-1.608.338-2.5H8.5zM5.145 12c.138.386.295.744.468 1.068.552 1.035 1.218 1.65 1.887 1.855V12H5.145zm.182 2.472a6.696 6.696 0 0 1-.597-.933A9.268 9.268 0 0 1 4.09 12H2.255a7.024 7.024 0 0 0 3.072 2.472zM3.82 11a13.652 13.652 0 0 1-.312-2.5h-2.49c.062.89.291 1.733.656 2.5H3.82zm6.853 3.472A7.024 7.024 0 0 0 13.745 12H11.91a9.27 9.27 0 0 1-.64 1.539 6.688 6.688 0 0 1-.597.933zM8.5 12v2.923c.67-.204 1.335-.82 1.887-1.855.173-.324.33-.682.468-1.068H8.5zm3.68-1h2.146c.365-.767.594-1.61.656-2.5h-2.49a13.65 13.65 0 0 1-.312 2.5zm2.802-3.5a6.959 6.959 0 0 0-.656-2.5H12.18c.174.782.282 1.623.312 2.5h2.49zM11.27 2.461c.247.464.462.98.64 1.539h1.835a7.024 7.024 0 0 0-3.072-2.472c.218.284.418.598.597.933zM10.855 4a7.966 7.966 0 0 0-.468-1.068C9.835 1.897 9.17 1.282 8.5 1.077V4h2.355z" />
-                        </svg>
-                     </span></div>
-                  {{/if}}
-               </div>
-               <div class="right-side">
-                  {{#if phone}}<div class="mb-1">{{phone}}</div>{{/if}}
-                  {{#if email}}<div class="mb-1">{{email}}</div>{{/if}}
-                  {{#if website}}<div class="mb-1">{{website}}</div>{{/if}}
-               </div>
-            </div>
-            {{#if address}}
-            <div class="address">
-               <div class="address-header"
-                  style="display: inline-block; border-bottom: 1px solid black; margin-bottom: 5px;">
-                  <svg width="40" height="40" fill="currentColor" viewBox="0 0 511.953 511.953" xml:space="preserve">
-                     <g transform="translate(-1)">
-                        <g>
-                           <g>
-                              <path d="M256.995,149.287c-11.776,0-21.333,9.579-21.333,21.333c0,11.755,9.557,21.333,21.333,21.333s21.333-9.579,21.333-21.333
-                          C278.328,158.865,268.771,149.287,256.995,149.287z" />
-                              <path d="M365.518,38.887C325.987,6.311,274.04-6.639,223.011,3.239C154.147,16.615,100.152,72.273,88.718,141.735
-                          c-6.784,41.003,0.725,81.216,21.696,116.267l8.704,14.528c27.861,46.443,56.64,94.485,79.701,143.893l38.848,83.221
-                          c3.499,7.509,11.029,12.309,19.328,12.309s15.829-4.8,19.328-12.309l34.965-74.923c23.317-49.984,52.096-98.688,79.957-145.792
-                          l12.971-22.016c15.339-26.091,23.445-55.936,23.445-86.293C427.662,119.484,405.006,71.463,365.518,38.887z M256.995,234.62
-                          c-35.285,0-64-28.715-64-64s28.715-64,64-64s64,28.715,64,64S292.28,234.62,256.995,234.62z" />
-                           </g>
-                        </g>
-                     </g>
-                  </svg>
-               </div>
-               <div>{{address}}</div>
-            </div>
+                        </svg> <span style="vertical-align:middle;">{{website}}</span></div>
             {{/if}}
-         </div>
+            {{#if address}}
+            <div style="text-align:center;padding:14px 24px 18px 24px;color:#000000;">{{address}}</div>
+            {{/if}}
+      </div>
       </div>
 </body>
 

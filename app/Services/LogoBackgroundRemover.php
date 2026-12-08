@@ -25,27 +25,27 @@ class LogoBackgroundRemover
             return $logo;
         }
 
-        if ($this->alreadyTransparent($source)) {
-            imagedestroy($source);
-
-            return $logo;
-        }
-
         $source = $this->limitSize($source, 640);
-        $background = $this->backgroundColor($source);
-        if ($background === null) {
-            imagedestroy($source);
 
-            return $logo;
+        if (! $this->alreadyTransparent($source)) {
+            $background = $this->backgroundColor($source);
+            if ($background !== null) {
+                $knocked = $this->knockOut($source, $background);
+                imagedestroy($source);
+                $source = $knocked;
+            }
         }
 
-        $transparent = $this->knockOut($source, $background);
-        imagedestroy($source);
+        $cropped = $this->cropToContent($source);
+        if ($cropped !== $source) {
+            imagedestroy($source);
+            $source = $cropped;
+        }
 
         ob_start();
-        imagepng($transparent);
+        imagepng($source);
         $png = ob_get_clean();
-        imagedestroy($transparent);
+        imagedestroy($source);
 
         if (! is_string($png) || $png === '') {
             return $logo;
@@ -252,6 +252,71 @@ class LogoBackgroundRemover
                 imagesetpixel($output, $x, $y, $color);
             }
         }
+
+        return $output;
+    }
+
+    /**
+     * Trim empty padding (transparent or near-white) so the mark fills the poster logo box.
+     */
+    protected function cropToContent($image, int $pad = 8)
+    {
+        $width = imagesx($image);
+        $height = imagesy($image);
+        $minX = $width;
+        $minY = $height;
+        $maxX = -1;
+        $maxY = -1;
+
+        for ($y = 0; $y < $height; $y++) {
+            for ($x = 0; $x < $width; $x++) {
+                [$red, $green, $blue, $alpha] = $this->pixel($image, $x, $y);
+                if ($alpha < 20) {
+                    $minX = min($minX, $x);
+                    $minY = min($minY, $y);
+                    $maxX = max($maxX, $x);
+                    $maxY = max($maxY, $y);
+                }
+            }
+        }
+
+        if ($maxX < 0) {
+            for ($y = 0; $y < $height; $y++) {
+                for ($x = 0; $x < $width; $x++) {
+                    [$red, $green, $blue] = $this->pixel($image, $x, $y);
+                    if ($red < 248 || $green < 248 || $blue < 248) {
+                        $minX = min($minX, $x);
+                        $minY = min($minY, $y);
+                        $maxX = max($maxX, $x);
+                        $maxY = max($maxY, $y);
+                    }
+                }
+            }
+        }
+
+        if ($maxX < 0) {
+            return $image;
+        }
+
+        $minX = max(0, $minX - $pad);
+        $minY = max(0, $minY - $pad);
+        $maxX = min($width - 1, $maxX + $pad);
+        $maxY = min($height - 1, $maxY + $pad);
+        $cropW = $maxX - $minX + 1;
+        $cropH = $maxY - $minY + 1;
+
+        if ($cropW >= $width - 2 && $cropH >= $height - 2) {
+            return $image;
+        }
+
+        $output = imagecreatetruecolor($cropW, $cropH);
+        imagealphablending($output, false);
+        imagesavealpha($output, true);
+        $clear = imagecolorallocatealpha($output, 0, 0, 0, 127);
+        imagefilledrectangle($output, 0, 0, $cropW, $cropH, $clear);
+        imagealphablending($output, true);
+        imagecopy($output, $image, 0, 0, $minX, $minY, $cropW, $cropH);
+        imagealphablending($output, false);
 
         return $output;
     }
