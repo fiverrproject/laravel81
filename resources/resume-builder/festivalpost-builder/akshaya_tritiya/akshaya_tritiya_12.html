@@ -8,15 +8,23 @@
    <title>akshay tritya 15</title>
 
    <style>
-      body {
-         margin: 0px;
+      html, body {
+         margin: 0;
+         padding: 0;
+         width: 1080px;
+         height: 1920px;
+         overflow: hidden;
+         background: #000000;
       }
 
       .container {
-         height: 100vh;
+         width: 1080px;
+         height: 1920px;
          max-width: 1080px;
-         margin: auto;
+         margin: 0;
+         padding: 0;
          position: relative;
+         overflow: hidden;
       }
 
       .bg {
@@ -24,55 +32,56 @@
          background-position: center center;
          background-repeat: no-repeat;
          background-size: 100% 100%;
-         height: 100vh;
+         height: 1920px;
          position: relative;
          box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
       }
 
       .logo {
-         width: 100%;
-         text-align: end;
+         position: absolute;
+         top: 8px;
+         left: 8px;
+         width: 340px;
+         padding: 0;
+         margin: 0;
+         text-align: left;
+         z-index: 3;
       }
 
       .logo img {
-         margin: auto;
-         width: 260px;
-         height: 260px;
-         padding: 25px;
+         width: 300px;
+         height: 150px;
+         margin: 0;
+         padding: 0;
+         display: block;
          object-fit: contain;
+         object-position: left top;
       }
 
       .numberdata {
-         padding: 4px 15px 4px 4px;
-         background-color: #f4d300ca;
-         ;
-         ;
-         border-top-right-radius: 25px;
-         display: flex;
-         border-bottom-right-radius: 25px;
+         position: absolute;
+         top: 12px;
+         right: 0;
+         z-index: 3;
+         padding: 8px 18px 8px 20px;
+         background-color: #d4a017;
+         border-top-left-radius: 28px;
+         border-bottom-left-radius: 28px;
          font-weight: 600;
-         color: black;
-         align-items: center;
-      }
-
-      .svg-icon {
-         margin-right: 10px;
-         border-radius: 50%;
-         height: 50px;
-         width: 50px;
-         border: 1px solid;
-         color: black;
-         display: flex;
-         justify-content: center;
-         align-items: center;
+         color: #ffffff;
+         font-family: Arial, Helvetica, sans-serif;
       }
 
       .footer {
          position: absolute;
-         background: #f4d300b8;
+         left: 0;
+         right: 0;
          bottom: 0;
          width: 100%;
-         /* background-color: gainsboro;;; */
+         background: #c48a0e;
+         color: #ffffff;
+         font-size: 36px;
+         z-index: 3;
       }
    </style>
 </head>
@@ -80,92 +89,38 @@
 <body>
    <div class="container bg">
       {{#if phone}}
-      <div style="margin-top: 25px; position: absolute;">
-         <div class="numberdata">
-            <div>
-               <svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="45" height="45" viewBox="0 0 48 48">
-                  <path fill="#fff"
-                     d="M4.868,43.303l2.694-9.835C5.9,30.59,5.026,27.324,5.027,23.979C5.032,13.514,13.548,5,24.014,5c5.079,0.002,9.845,1.979,13.43,5.566c3.584,3.588,5.558,8.356,5.556,13.428c-0.004,10.465-8.522,18.98-18.986,18.98c-0.001,0,0,0,0,0h-0.008c-3.177-0.001-6.3-0.798-9.073-2.311L4.868,43.303z">
-                  </path>
-                  <path fill="#fff"
-                     d="M4.868,43.803c-0.132,0-0.26-0.052-0.355-0.148c-0.125-0.127-0.174-0.312-0.127-0.483l2.639-9.636c-1.636-2.906-2.499-6.206-2.497-9.556C4.532,13.238,13.273,4.5,24.014,4.5c5.21,0.002,10.105,2.031,13.784,5.713c3.679,3.683,5.704,8.577,5.702,13.781c-0.004,10.741-8.746,19.48-19.486,19.48c-3.189-0.001-6.344-0.788-9.144-2.277l-9.875,2.589C4.953,43.798,4.911,43.803,4.868,43.803z">
-                  </path>
-                  <path fill="#cfd8dc"
-                     d="M24.014,5c5.079,0.002,9.845,1.979,13.43,5.566c3.584,3.588,5.558,8.356,5.556,13.428c-0.004,10.465-8.522,18.98-18.986,18.98h-0.008c-3.177-0.001-6.3-0.798-9.073-2.311L4.868,43.303l2.694-9.835C5.9,30.59,5.026,27.324,5.027,23.979C5.032,13.514,13.548,5,24.014,5 M24.014,42.974C24.014,42.974,24.014,42.974,24.014,42.974C24.014,42.974,24.014,42.974,24.014,42.974 M24.014,42.974C24.014,42.974,24.014,42.974,24.014,42.974C24.014,42.974,24.014,42.974,24.014,42.974 M24.014,4C24.014,4,24.014,4,24.014,4C12.998,4,4.032,12.962,4.027,23.979c-0.001,3.367,0.849,6.685,2.461,9.622l-2.585,9.439c-0.094,0.345,0.002,0.713,0.254,0.967c0.19,0.192,0.447,0.297,0.711,0.297c0.085,0,0.17-0.011,0.254-0.033l9.687-2.54c2.828,1.468,5.998,2.243,9.197,2.244c11.024,0,19.99-8.963,19.995-19.98c0.002-5.339-2.075-10.359-5.848-14.135C34.378,6.083,29.357,4.002,24.014,4L24.014,4z">
-                  </path>
-                  <path fill="#40c351"
-                     d="M35.176,12.832c-2.98-2.982-6.941-4.625-11.157-4.626c-8.704,0-15.783,7.076-15.787,15.774c-0.001,2.981,0.833,5.883,2.413,8.396l0.376,0.597l-1.595,5.821l5.973-1.566l0.577,0.342c2.422,1.438,5.2,2.198,8.032,2.199h0.006c8.698,0,15.777-7.077,15.78-15.776C39.795,19.778,38.156,15.814,35.176,12.832z">
-                  </path>
-                  <path fill="#fff" fill-rule="evenodd"
-                     d="M19.268,16.045c-0.355-0.79-0.729-0.806-1.068-0.82c-0.277-0.012-0.593-0.011-0.909-0.011c-0.316,0-0.83,0.119-1.265,0.594c-0.435,0.475-1.661,1.622-1.661,3.956c0,2.334,1.7,4.59,1.937,4.906c0.237,0.316,3.282,5.259,8.104,7.161c4.007,1.58,4.823,1.266,5.693,1.187c0.87-0.079,2.807-1.147,3.202-2.255c0.395-1.108,0.395-2.057,0.277-2.255c-0.119-0.198-0.435-0.316-0.909-0.554s-2.807-1.385-3.242-1.543c-0.435-0.158-0.751-0.237-1.068,0.238c-0.316,0.474-1.225,1.543-1.502,1.859c-0.277,0.317-0.554,0.357-1.028,0.119c-0.474-0.238-2.002-0.738-3.815-2.354c-1.41-1.257-2.362-2.81-2.639-3.285c-0.277-0.474-0.03-0.731,0.208-0.968c0.213-0.213,0.474-0.554,0.712-0.831c0.237-0.277,0.316-0.475,0.474-0.791c0.158-0.317,0.079-0.594-0.04-0.831C20.612,19.329,19.69,16.983,19.268,16.045z"
-                     clip-rule="evenodd">
-                  </path>
-               </svg>
-            </div>
-            <div style="font-size: 35px;">
-               {{phone}}
-            </div>
-         </div>
-      </div>
+      <table class="numberdata" style="border-collapse:collapse;">
+         <tr>
+            <td style="width:40px;height:48px;vertical-align:middle;text-align:center;"><svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 24 24"><path fill="#ffffff" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.34 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1C10.61 21 3 13.39 3 4c0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.1.35.03.74-.25 1.02l-2.2 2.2z"/></svg></td>
+            <td style="padding-left:10px;font-size:34px;color:#ffffff;font-family:Arial,Helvetica,sans-serif;vertical-align:middle;white-space:nowrap;">{{phone}}</td>
+         </tr>
+      </table>
       {{/if}}
 
       {{#if companyLogo}}
       <div class="logo">
-         <img src="{{companyLogo}}" alt="Brand logo">
+         <img src="{{companyLogo}}" alt="Brand logo" width="300" height="150" style="width:300px;height:150px;object-fit:contain;object-position:left top;display:block;margin:0;padding:0;">
       </div>
       {{else}}
-      <h2 style="color: #fff; margin: 0px;  text-align: end;">
-         {{name}}
-      </h2>
+      <h2 style="position:absolute;top:12px;left:16px;color:#ffffff;margin:0;text-align:left;font-size:48px;z-index:3;">{{name}}</h2>
       {{/if}}
 
-
-
       <div class="footer">
-            {{#if phone}}
-         <div
-            style="display: flex; gap: 2rem; align-items: center; justify-content: center; padding: 10px;background-color: #f4d300c5;;">
-            <div style="display: flex;align-items: center; margin: 0 10px;">
-               <div class="svg-icon">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="31" height="31" fill="currentColor"
-                     class="bi bi-telephone-fill" viewBox="0 0 16 16">
-                     <path fill-rule="evenodd"
-                        d="M1.885.511a1.745 1.745 0 0 1 2.61.163L6.29 2.98c.329.423.445.974.315 1.494l-.547 2.19a.678.678 0 0 0 .178.643l2.457 2.457a.678.678 0 0 0 .644.178l2.189-.547a1.745 1.745 0 0 1 1.494.315l2.306 1.794c.829.645.905 1.87.163 2.611l-1.034 1.034c-.74.74-1.846 1.065-2.877.702a18.634 18.634 0 0 1-7.01-4.42 18.634 18.634 0 0 1-4.42-7.009c-.362-1.03-.037-2.137.703-2.877L1.885.511z" />
-                  </svg>
-               </div>
-               <div>{{phone}}</div>
-            </div>
-            {{/if}}
-            {{#if email}}
-            <div style="display: flex;align-items: center; margin: 0 10px;">
-               <div class="svg-icon">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="31" height="31" fill="currentColor"
-                     class="bi bi-envelope-fill" viewBox="0 0 16 16">
-                     <path
-                        d="M.05 3.555A2 2 0 0 1 2 2h12a2 2 0 0 1 1.95 1.555L8 8.414.05 3.555ZM0 4.697v7.104l5.803-3.558L0 4.697ZM6.761 8.83l-6.57 4.027A2 2 0 0 0 2 14h12a2 2 0 0 0 1.808-1.144l-6.57-4.027L8 9.586l-1.239-.757Zm3.436-.586L16 11.801V4.697l-5.803 3.546Z" />
-                  </svg>
-               </div>
-               <div>
-                  {{email}}
-               </div>
-            </div>
-         </div>
+         {{#if email}}
+         <table style="width:100%;border-collapse:collapse;">
+            <tr>
+               <td style="text-align:center;padding:16px 20px 8px 20px;vertical-align:middle;">
+                  <table style="border-collapse:collapse;margin:0 auto;"><tr>
+                     <td style="width:42px;height:42px;vertical-align:middle;text-align:center;"><svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 24 24"><path fill="#ffffff" d="M20 4H4C2.9 4 2.01 4.9 2.01 6L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></td>
+                     <td style="padding-left:12px;font-size:34px;color:#ffffff;font-family:Arial,Helvetica,sans-serif;vertical-align:middle;white-space:nowrap;">{{email}}</td>
+                  </tr></table>
+               </td>
+            </tr>
+         </table>
          {{/if}}
-         <div style="display: flex; align-items: center; justify-content: center; padding: 20px;">
-            {{#if address}}
-            <div class="svg-icon">
-               <svg xmlns="http://www.w3.org/2000/svg" width="31" height="31" fill="currentColor" class="bi bi-geo-fill"
-                  viewBox="0 0 16 16">
-                  <path fill-rule="evenodd"
-                     d="M4 4a4 4 0 1 1 4.5 3.969V13.5a.5.5 0 0 1-1 0V7.97A4 4 0 0 1 4 3.999zm2.493 8.574a.5.5 0 0 1-.411.575c-.712.118-1.28.295-1.655.493a1.3 1.3 0 0 0-.37.265.3.3 0 0 0-.057.09V14l.002.008.016.033a.6.6 0 0 0 .145.15c.165.13.435.27.813.395.751.25 1.82.414 3.024.414s2.273-.163 3.024-.414c.378-.126.648-.265.813-.395a.6.6 0 0 0 .146-.15l.015-.033L12 14v-.004a.3.3 0 0 0-.057-.09 1.3 1.3 0 0 0-.37-.264c-.376-.198-.943-.375-1.655-.493a.5.5 0 1 1 .164-.986c.77.127 1.452.328 1.957.594C12.5 13 13 13.4 13 14c0 .426-.26.752-.544.977-.29.228-.68.413-1.116.558-.878.293-2.059.465-3.34.465s-2.462-.172-3.34-.465c-.436-.145-.826-.33-1.116-.558C3.26 14.752 3 14.426 3 14c0-.599.5-1 .961-1.243.505-.266 1.187-.467 1.957-.594a.5.5 0 0 1 .575.411" />
-               </svg>
-            </div>
-            <div>
-               {{address}}
-            </div>
-         </div>
+         {{#if address}}
+         <div style="text-align:center;padding:8px 28px 22px 28px;font-size:32px;color:#ffffff;font-family:Arial,Helvetica,sans-serif;line-height:1.3;">{{address}}</div>
          {{/if}}
-      </div>
       </div>
    </div>
 </body>

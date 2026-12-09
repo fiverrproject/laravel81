@@ -8,15 +8,23 @@
    <title>akshay tritya 15</title>
 
    <style>
-      body {
-         margin: 0px;
+      html, body {
+         margin: 0;
+         padding: 0;
+         width: 1080px;
+         height: 1920px;
+         overflow: hidden;
+         background: #000000;
       }
 
       .container {
-         height: 100vh;
+         width: 1080px;
+         height: 1920px;
          max-width: 1080px;
-         margin: auto;
+         margin: 0;
+         padding: 0;
          position: relative;
+         overflow: hidden;
       }
 
       .bg {
@@ -25,7 +33,7 @@
          background-position: center center;
          background-repeat: no-repeat;
          background-size: 100% 100%;
-         height: 100%;
+         height: 1920px;
          position: relative;
       }
 
@@ -48,6 +56,7 @@
          /* background: rgba(245, 245, 245, 0.603); */
          bottom: 0;
          font-size: 40px;
+         padding-top: 20px;
       }
 
       .mb-1 {
@@ -83,7 +92,7 @@
             <div style="display: flex; gap: 10px; font-size: 40px; justify-content: center;">
                <div class="left-side">
                   {{#if phone}}
-                  <div class="mb-1">
+                  <div class="mb-1" style="margin-top: 28px;">
                      <span
                         style="color: white; width: 50px; height: 50px; border-radius: 50%; background: #28793C; display: flex; justify-content: center; align-items: center; margin-right: 10px;">
                         <svg xmlns="http://www.w3.org/2000/svg" width="35" height="35" fill="currentColor"
