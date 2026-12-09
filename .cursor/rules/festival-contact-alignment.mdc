@@ -1,0 +1,27 @@
+---
+description: Festival poster contact icon/text alignment (candlemas_2 pattern)
+globs: resources/resume-builder/festivalpost-builder/**/*.html
+alwaysApply: false
+---
+
+# Festival overlay: only what the user asked — no extra changes
+
+Do **exactly** the listed items. Do **not** add extra design or position changes.
+
+**Do not change design position** (where phone, email, website, address, logo, footer sit) unless the user explicitly asked to move that item.
+
+- Address pin **above** the address, centered (`candlemas_christian_8`): keep that. Do not put the pin beside the address.
+- If original is email on its own row and phone | website side by side (`candlemas_christian_5`): keep that two-row layout. Do not restack into one vertical list.
+
+- If original is a top-right phone tab, keep it there.
+- If original footer is centered, split, or bottom-offset: keep that placement.
+- Fix only broken icons (`currentColor`, `globe2`), canvas lock, and icon+text sitting on the same line.
+
+# Contact alignment (only when listed as “alignment not proper”)
+
+When the user says **phone number, email, website icon and text alignment is not proper**, and they did **not** ask to change positions:
+
+1. Keep the **same row layout as the original template**.
+2. Icon and text on the same row, `vertical-align:middle`.
+3. Use the **candlemas_christian_2** one-table + shared icon column + `margin:0 auto` pattern **only** when the original already stacked phone, email, and website as one block (address stays on its own line).
+4. Do **not** apply that stacked block if it would move contacts (example: `_5` email-then-phone|website).
