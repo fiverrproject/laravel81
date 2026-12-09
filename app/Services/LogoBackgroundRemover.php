@@ -28,12 +28,9 @@ class LogoBackgroundRemover
         $source = $this->limitSize($source, 640);
 
         if (! $this->alreadyTransparent($source)) {
-            $background = $this->backgroundColor($source);
-            if ($background !== null) {
-                $knocked = $this->knockOut($source, $background);
-                imagedestroy($source);
-                $source = $knocked;
-            }
+            $knocked = $this->knockOutEdge($source);
+            imagedestroy($source);
+            $source = $knocked;
         }
 
         $cropped = $this->cropToContent($source);
@@ -62,7 +59,15 @@ class LogoBackgroundRemover
             return is_string($binary) && $binary !== '' ? $binary : null;
         }
 
-        return null;
+        if (preg_match('#^https?://#i', $logo) === 1) {
+            $binary = @file_get_contents($logo);
+
+            return is_string($binary) && $binary !== '' ? $binary : null;
+        }
+
+        $raw = base64_decode(preg_replace('/\s+/', '', $logo) ?? '', true);
+
+        return is_string($raw) && $raw !== '' && strlen($raw) > 32 ? $raw : null;
     }
 
     /**
@@ -252,6 +257,127 @@ class LogoBackgroundRemover
                 imagesetpixel($output, $x, $y, $color);
             }
         }
+
+        return $output;
+    }
+
+    /**
+     * Remove background by flooding from the image edges.
+     * Works for white/solid logos and photos whose backdrop (sky, grass, studio) touches the border.
+     */
+    protected function knockOutEdge($image)
+    {
+        $width = imagesx($image);
+        $height = imagesy($image);
+        $hard = 42;
+        $soft = 96;
+
+        $colors = [];
+        for ($y = 0; $y < $height; $y++) {
+            for ($x = 0; $x < $width; $x++) {
+                $pixel = $this->pixel($image, $x, $y);
+                $colors[$y][$x] = [$pixel[0], $pixel[1], $pixel[2]];
+            }
+        }
+
+        $isBg = array_fill(0, $height, array_fill(0, $width, false));
+        $queue = [];
+        $head = 0;
+
+        $seed = function (int $x, int $y) use (&$isBg, &$queue): void {
+            if ($isBg[$y][$x]) {
+                return;
+            }
+            $isBg[$y][$x] = true;
+            $queue[] = [$x, $y];
+        };
+
+        for ($x = 0; $x < $width; $x++) {
+            $seed($x, 0);
+            $seed($x, $height - 1);
+        }
+        for ($y = 0; $y < $height; $y++) {
+            $seed(0, $y);
+            $seed($width - 1, $y);
+        }
+
+        $dirs = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+        while ($head < count($queue)) {
+            [$x, $y] = $queue[$head++];
+            $here = $colors[$y][$x];
+            foreach ($dirs as [$dx, $dy]) {
+                $nx = $x + $dx;
+                $ny = $y + $dy;
+                if ($nx < 0 || $ny < 0 || $nx >= $width || $ny >= $height || $isBg[$ny][$nx]) {
+                    continue;
+                }
+                if ($this->distance($here, $colors[$ny][$nx]) <= $hard) {
+                    $isBg[$ny][$nx] = true;
+                    $queue[] = [$nx, $ny];
+                }
+            }
+        }
+
+        $bgCount = $head;
+        $total = $width * $height;
+        if ($total > 0 && ($bgCount / $total) > 0.92) {
+            $background = $this->backgroundColor($image);
+            if ($background !== null) {
+                return $this->knockOut($image, $background);
+            }
+
+            return $this->copyWithAlpha($image);
+        }
+
+        $output = imagecreatetruecolor($width, $height);
+        imagealphablending($output, false);
+        imagesavealpha($output, true);
+        $clear = imagecolorallocatealpha($output, 0, 0, 0, 127);
+        imagefilledrectangle($output, 0, 0, $width, $height, $clear);
+
+        for ($y = 0; $y < $height; $y++) {
+            for ($x = 0; $x < $width; $x++) {
+                [$red, $green, $blue] = $colors[$y][$x];
+
+                if ($isBg[$y][$x]) {
+                    continue;
+                }
+
+                $near = 999;
+                foreach ($dirs as [$dx, $dy]) {
+                    $nx = $x + $dx;
+                    $ny = $y + $dy;
+                    if ($nx < 0 || $ny < 0 || $nx >= $width || $ny >= $height) {
+                        continue;
+                    }
+                    if ($isBg[$ny][$nx]) {
+                        $near = min($near, $this->distance($colors[$y][$x], $colors[$ny][$nx]));
+                    }
+                }
+
+                $alpha = 0;
+                if ($near < $soft) {
+                    $fade = ($soft - $near) / ($soft - $hard);
+                    $fade = max(0, min(1, $fade));
+                    $alpha = (int) round(127 * $fade);
+                }
+
+                $color = imagecolorallocatealpha($output, $red, $green, $blue, $alpha);
+                imagesetpixel($output, $x, $y, $color);
+            }
+        }
+
+        return $output;
+    }
+
+    protected function copyWithAlpha($image)
+    {
+        $width = imagesx($image);
+        $height = imagesy($image);
+        $output = imagecreatetruecolor($width, $height);
+        imagealphablending($output, false);
+        imagesavealpha($output, true);
+        imagecopy($output, $image, 0, 0, 0, 0, $width, $height);
 
         return $output;
     }
