@@ -17,6 +17,8 @@ Do **exactly** the listed items. Do **not** add extra design or position changes
 - If original footer is centered, split, or bottom-offset: keep that placement.
 - Fix only broken icons (`currentColor`, `globe2`), canvas lock, and icon+text sitting on the same line.
 
+**Icon circles must be round, never oval** (`dattatrey_jyanti_8` approved): equal `width` and `height` on a square table cell, `border-radius:50%`, icon centered (`line-height:0`, SVG `display:block`). Do **not** use padding on inline SVG/`span` for the circle — that stretches it into an oval.
+
 # Contact alignment (only when listed as “alignment not proper”)
 
 When the user says **phone number, email, website icon and text alignment is not proper**, and they did **not** ask to change positions:
