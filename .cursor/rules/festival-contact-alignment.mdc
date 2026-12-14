@@ -14,7 +14,7 @@ Do **exactly** the listed items. Do **not** add extra design or position changes
 - If original is email on its own row and phone | website side by side (`candlemas_christian_5`): keep that two-row layout. Do not restack into one vertical list.
 
 - If original is a top-right phone tab, keep it there.
-- **Phone tab contrast (labh_pancham, all later banners):** on a dark green (or other dark) phone tab, the number and icon must be **white** (`#ffffff`) so they read clearly. Do **not** use black text on green. Light tabs (gold/cream) keep dark text.
+- **Phone tab (only when the user asked to move the number top-right):** do **not** always use green + white. Tab **background follows the banner theme**. Number/icon must stay readable: dark tab (black, green, blue, red, purple, navy) → **white** font; light tab (white, yellow, gold, orange, cream) → **black** font.
 - If original footer is centered, split, or bottom-offset: keep that placement.
 - Fix only broken icons (`currentColor`, `globe2`), canvas lock, and icon+text sitting on the same line.
 
