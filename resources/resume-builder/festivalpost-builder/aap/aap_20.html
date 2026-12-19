@@ -32,13 +32,22 @@
             position: absolute;
             top: 343px;
             right: 0;
-            z-index: -1;
+            width: 709px;
+            height: 677px;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
         .imgSection img {
-            width: 709px;
-            height: 677px;
-            object-fit: cover;
+            max-width: 260px;
+            max-height: 260px;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            object-position: center;
+            display: block;
             /* box-shadow: -20px 6px 20px -20px rgba(0, 0, 0, 0.45); */
         }
 
